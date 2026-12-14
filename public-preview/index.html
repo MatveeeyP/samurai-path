@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="��ᯫ�⭠� �����⮢�� � ��� �� ��䨫쭮� ��⥬�⨪�, ���᪮�� ��� � ���ଠ⨪�.">
+  <meta name="theme-color" content="#fffdfa">
+  <title>���� ᠬ��� - �����⮢�� � ���</title>
+  <style>
+:root{font-family:Arial,sans-serif;color:#171515;background:#fffdfa;--red:#af080f;--line:#ded8d2;--paper:#f6f2ec}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9c1019;outline-offset:3px}[hidden]{display:none!important}
+.top,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px max(24px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#fffdfa}.top nav{display:flex;gap:clamp(12px,2.4vw,36px);flex-wrap:wrap;font-weight:700}.top nav a[aria-current]{color:var(--red);text-decoration:underline;text-underline-offset:7px}.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:800;white-space:nowrap}.mark{width:37px;height:37px;border-radius:4px;background:#141414;display:grid;place-items:center;flex:none}.mark::before{content:"";background:white;width:24px;height:24px;clip-path:polygon(50% 0,95% 27%,65% 27%,91% 61%,69% 59%,81% 100%,56% 100%,49% 73%,39% 100%,16% 100%,31% 60%,8% 67%,35% 27%,6% 27%)}
+#view{max-width:1248px;margin:auto;padding:36px 24px 54px;min-height:calc(100vh - 135px)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(39px,6.1vw,83px);letter-spacing:-.055em;line-height:.98;margin-bottom:21px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;margin-bottom:12px}p,li{line-height:1.55}.muted{color:#665b58}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px;margin-bottom:30px}.hero h1{font-size:clamp(50px,8.5vw,117px);margin-bottom:20px}.hero p{font-size:clamp(18px,2vw,24px);max-width:490px}.hero-art{display:block;width:100%;height:auto}.subject-row,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 15px;border:1px solid #837873;border-radius:5px;font-weight:700;color:#191616;background:white;line-height:1.2}.primary,.button[aria-pressed=true]{background:linear-gradient(#c8141b,#9b0009);border-color:#9b0009;color:white}.dark{background:#1b1919;color:white;border-color:#1b1919}.button:hover{box-shadow:inset 0 0 0 1px currentColor}.button:disabled{opacity:.55;cursor:default}
+.steps,.tiles{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;margin:26px 0}.step,.tile{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff;min-height:140px}.step{display:flex;align-items:flex-end;font-size:clamp(21px,3.2vw,35px);font-weight:800;line-height:1.05}.step:first-child{background:#a70913;color:white;border-color:#a70913}.step:last-child{background:#171515;color:white;border-color:#171515}.step span{font-size:110px;position:absolute;z-index:-1;right:9px;top:-9px;opacity:.13}.page-lead{font-size:19px;color:#625653}.panel{padding:22px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:18px 0}.tile p,.panel p:last-child{margin-bottom:0}.task-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:15px;align-items:start}.task-grid .panel{margin-top:0}.task-text{font-size:21px;margin:17px 0 20px}.task-list{padding:0;list-style:none;margin:0}.task-list li{padding:12px 0;border-bottom:1px solid var(--line)}.task-list li:last-child{border-bottom:0}.task-list a:hover,.text-link:hover{text-decoration:underline}.text-link{color:#950613;font-weight:700}.tag{display:inline-flex;background:#f2e8e5;color:#6c1a21;font-size:14px;padding:5px 8px;border-radius:4px}.separate{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}input,select{min-height:43px;padding:9px 10px;border:1px solid #9e928c;border-radius:5px;background:white;color:#171515;max-width:100%}input{width:min(235px,100%)}label{display:block;font-weight:700;margin-bottom:6px}details summary{cursor:pointer;font-weight:700}details p{margin:7px 0}.helper{background:#fcf4f3}.helper .brand{font-size:20px;margin-bottom:12px}.helper .mark{background:#9e0915}.feedback{margin-top:14px;font-weight:700}.map{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;background:#edece7;padding:15px;border-radius:9px}.island{background:#fffdfa;border:1px solid var(--line);padding:15px 7px;text-align:center;border-radius:7px}.island::before{content:"";display:block;margin:0 auto 7px;width:62px;height:26px;background:#565d55;clip-path:polygon(0 90%,25% 35%,37% 56%,58% 0,81% 58%,100% 90%)}.island.current{font-weight:bold;border:2px solid #a00010}.island.current::before{background:#ad0b16}footer{border-bottom:0;border-top:1px solid var(--line);justify-content:flex-start;font-size:14px;color:#5a504e}
+@media(max-width:760px){.top{padding:12px 16px}.top nav{order:3;width:100%;font-size:14px}.top>.button{font-size:14px;padding:6px 9px}.brand{font-size:18px}#view{padding:27px 16px 45px}.hero{grid-template-columns:1fr;gap:4px}.hero-art{max-height:300px}.steps,.tiles,.task-grid{grid-template-columns:1fr}.steps{gap:8px}.step{min-height:102px}.step span{font-size:86px}.map{grid-template-columns:repeat(3,1fr)}}
+
+
+</style>
+  
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>���� ᠬ���</a>
+    <nav aria-label="������� ᠩ�">
+      <a href="#practice">�ࠪ⨪�</a><a href="#exams">�஡����</a><a href="#diagnostic">�������⨪�</a><a href="#map">����</a>
+    </nav>
+    <a class="button dark" href="#profile">��� �ண���</a>
+  </header>
+  <main id="view"></main>
+  <footer><span>���� ᠬ���</span><a href="#about">� �஥��</a><a href="https://fipi.ru/ege">����</a></footer>
+<script type="module">
+const subjects = [
+  { name: '��䨫쭠� ��⥬�⨪�', key: 'math', project: 'AC437B34557F88EA4115D2F374B0A07B' },
+  { name: '���᪨� ��', key: 'russian', project: 'AF0ED3F2557F8FFC4C06F80B6803FD26' },
+  { name: '���ଠ⨪�', key: 'informatics', project: 'B9ACA5BBB2E19E434CD6BEC25284C67F' },
+];
+const tasks = [
+  ['m1','math','�������� �ࠢ�����','���� �ࠢ����� 2x + 5 = 13.','4','����� 5 �� ����� ��⥩.','����稬 2x = 8. ����� ��� ��� �� 2, ���⮬� x = 4.'],
+  ['m2','math','����⭮���','� ��஡�� 3 ����� � 7 ᨭ�� �஢. ������ ����⭮��� ������ ���� ��?','0,3','������ ��饥 ������⢮ �஢.','�ᥣ� 10 �஢, �� ��� 3 �����. ����⭮��� ࠢ�� 3/10 = 0,3.'],
+  ['m3','math','����� �����','������ ����� ����� � ���न��⠬� (6; 8).','10','�������� ��� ���न���� � ������.','����� ࠢ�� �(6? + 8?) = �100 = 10.'],
+  ['r1','russian','�������','������ ᫮��, � ���஬ ��୮ �뤥���� 㤠७��: ������, ��⠫��, ���� (����� ᫮�� � �뤥������ 㤠୮� �㪢��).','��⠫��,����','������ 㤠�� ᫮� � ������ ᫮��. ����� ��� ���室��� ��ਠ��.','��ଠ⨢�� ������, ��⠫�� � ����. ���⮬� �������� ��⠫�� ��� ����.'],
+  ['r2','russian','���ᨪ�','��⠢�� ���室�饥 ᫮��: <����⥫� ����ᨫ ___ �஥��>. �롥��: <�������> ��� <㯫����>.','�������','�஢���� ��⠥����� � ����⢨⥫�� <�஥��>.','������� ����� ����: ������� �஥��. ������ <㯫����> ���室��, ���ਬ��, � ᫮�� <����>.'],
+  ['r3','russian','�㭪����','����쪮 ������� �㦭� � �।������� <����� �⥬���� �� ���㫨�� �����>?','1','������ �࠭��� ����� ���ﬨ ᫮����� �।�������.','��᫥ <�⥬����> �⠢���� ������: ��� �⤥��� �ਤ����� ���� �६��� �� �������.'],
+  ['i1','informatics','���⥬� ��᫥���','��ॢ���� ����筮� �᫮ 1011 � �������� ��⥬� ��᫥���.','11','��ᯨ�� ��� ࠧ�冷� �ࠢ� ������: 1, 2, 4, 8.','1011? = 1�8 + 0�4 + 1�2 + 1�1 = 11.'],
+  ['i2','informatics','������','���� ࠢ�� ��ࠦ���� (1 � 0) ��� 1? ������ 0 ��� 1.','1','���砫� ����⠩� ��ࠦ���� � ᪮����.','1 � 0 ࠢ�� 0. ��⥬ 0 ��� 1 ࠢ�� 1.'],
+  ['i3','informatics','�������','���砫� x = 2. �ਦ�� �믮��塞 x = 2x + 1. ���� �㤥� ࠢ�� x?','23','������� �� ���᫥���, ����� ࠧ ����⠢��� �।��騩 १����.','��᫥ ��ࢮ�� 蠣� x = 5, ��᫥ ��ண� x = 11, ��᫥ ���쥣� x = 23.'],
+];
+const view = document.querySelector('#view');
+const demoUrl = 'https://fipi.ru/ege/demoversii-specifikacii-kodifikatory';
+const variantsUrl = 'https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege/otkrytyye-varianty-kim-ege';
+const months = ['������','���ࠫ�','����','��५�','���','���','���','������','�������','������','�����','�������'];
+
+function progress() {
+  try { return JSON.parse(localStorage.getItem('samurai.progress') ?? '{}') || {}; } catch { return {}; }
+}
+function record(id, correct) {
+  const data = progress();
+  data[id] = data[id] === true || correct;
+  try { localStorage.setItem('samurai.progress', JSON.stringify(data)); } catch {}
+}
+function subjectFor(key) { return subjects.find(subject => subject.key === key) ?? subjects[0]; }
+function bankLink(subject) { return `https://ege.fipi.ru/bank/index.php?proj=${subject.project}`; }
+function subjectLinks(route, active) {
+  return `<div class="subject-row" aria-label="�।����">${subjects.map(subject => `<a class="button ${subject.key === active ? 'primary' : ''}" href="#${route}/${subject.key}">${subject.name}</a>`).join('')}</div>`;
+}
+function taskLinks(items) {
+  return `<ul class="task-list">${items.map(([id,,name]) => `<li><a href="#task/${id}">${name}</a></li>`).join('')}</ul>`;
+}
+function drawHero() {
+  const canvas = document.querySelector('.hero-art');
+  const ctx = canvas.getContext('2d');
+  const polygon = (points, fill, line = '#151515', width = 4) => {
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    if (width) { ctx.lineWidth = width; ctx.strokeStyle = line; ctx.stroke(); }
+  };
+  ctx.fillStyle = '#d31b20'; ctx.beginPath(); ctx.arc(315,209,187,0,Math.PI*2); ctx.fill();
+  polygon([[109,248],[289,220],[156,251]],'#fffdfa','',0);
+  polygon([[386,95],[521,72],[467,96]],'#fffdfa','',0);
+  polygon([[243,227],[144,281],[76,283],[27,304],[113,311],[178,297],[109,335],[194,317],[273,270]],'#171515');
+  polygon([[255,204],[223,243],[201,305],[168,412],[353,412],[401,349],[366,251],[322,223]],'#181818');
+  polygon([[316,213],[382,241],[409,310],[389,327],[351,283],[289,259]],'#e4ddd2');
+  polygon([[217,245],[253,231],[252,275],[229,311],[189,310]],'#e4ddd2');
+  polygon([[245,240],[284,229],[337,258],[353,306],[325,343],[225,333]],'#ebe3d8');
+  for (let y=266; y<331; y+=10) polygon([[243,y],[330,y+8],[333,y+12],[239,y+5]],'#242120','',0);
+  for (let y=264; y<306; y+=9) polygon([[220,y],[243,y+5],[240,y+8],[215,y+3]],'#292322','',0);
+  polygon([[272,155],[319,151],[342,189],[320,229],[286,227],[264,204]],'#ded4c8');
+  polygon([[255,127],[289,108],[326,111],[349,129],[360,166],[321,158],[286,154],[246,166]],'#211d1c');
+  polygon([[283,121],[265,75],[238,35],[278,57],[304,103],[325,95],[353,60],[393,34],[357,87],[336,127]],'#fffdfa');
+  polygon([[260,163],[288,154],[327,158],[352,173],[327,188],[316,177],[283,179],[272,192]],'#211d1c');
+  polygon([[285,194],[308,200],[333,188],[322,220],[295,224]],'#292322');
+  polygon([[202,376],[400,130],[420,103],[411,140],[222,391]],'#f7f2eb');
+  polygon([[201,354],[238,380],[230,391],[192,365]],'#232020');
+  polygon([[178,409],[216,367],[228,377],[200,412]],'#242120');
+}
+
+function render() {
+  const [route, key] = location.hash.slice(1).split('/');
+  const subject = subjectFor(key);
+  const subset = tasks.filter(task => task[1] === subject.key);
+  document.querySelectorAll('.top nav a').forEach(link => {
+    if (link.hash === `#${route}`) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  switch (route) {
+    case 'practice':
+      view.innerHTML = `<h1>�ࠪ⨪�</h1>${subjectLinks('practice',subject.key)}<section class="panel"><h2>${subject.name}</h2><p>��樠��� ������� ����㯭� � ����⮬ ����� ����.</p><a class="button primary" href="${bankLink(subject)}">������ ���� ����</a></section><section class="panel"><h2>�७�஢�� �� ᠩ�</h2><p class="muted">����᪨� ��ࠧ�� ��� �஢�ન ����䥩�.</p>${taskLinks(subset)}<p class="separate"><a class="button" href="#selection/${subject.key}">������ ������� ��ࠧ殢</a></p></section>`;
+      break;
+    case 'selection': {
+      const sample = [...subset];
+      for (let i=sample.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [sample[i],sample[j]]=[sample[j],sample[i]]; }
+      view.innerHTML = `<h1>�७�஢�筠� �����ઠ</h1><p>${subject.name} � ����᪨� ��ࠧ��</p><section class="panel">${taskLinks(sample)}</section><a class="button" href="#practice/${subject.key}">� �ࠪ⨪�</a>`;
+      break;
+    }
+    case 'task': {
+      const task = tasks.find(item => item[0] === key);
+      if (!task) { view.innerHTML='<h1>������� �� �������</h1><a class="button" href="#practice">� �ࠪ⨪�</a>'; break; }
+      const [id,subjectKey,title,condition,answer,hint,solution]=task;
+      view.innerHTML=`<p><a class="text-link" href="#practice/${subjectKey}">�ࠪ⨪�</a></p><h1>${title}</h1><div class="task-grid"><section class="panel"><span class="tag">����᪨� �ਬ��</span><p class="task-text">${condition}</p><form id="answer-form"><label for="answer">��� �⢥�</label><div class="row"><input id="answer" required autocomplete="off" maxlength="60"><button class="button primary">�஢����</button></div><p class="feedback" id="feedback" aria-live="polite"></p></form><details class="separate"><summary>�⢥� � �ਬ���</summary><p>${answer.replace(',', answer.includes('����') ? ' ��� ' : ',')}</p></details><p class="separate"><a class="text-link" href="${bankLink(subjectFor(subjectKey))}">��樠��� ���� ���� �� �।����</a></p></section><aside class="panel helper"><div class="brand"><span class="mark" aria-hidden="true"></span>���� � ������</div><p class="muted">��⮢�� ���᪠��� � ࠧ��� � �ਬ���. ������-�� ��� �� ��������.</p><div class="row"><button id="hint" class="button">��� ���᪠���</button><button id="solution" class="button">������ �襭��</button></div><p id="guidance" class="separate" aria-live="polite" hidden></p></aside></div>`;
+      document.querySelector('#answer-form').addEventListener('submit',event=>{
+        event.preventDefault();
+        const submitted=document.querySelector('#answer').value.trim().toLowerCase().replace('.',',');
+        const accepted=id==='r1'?answer.split(','): [answer];
+        const correct=accepted.some(value=>value.toLowerCase()===submitted);
+        record(id,correct);
+        document.querySelector('#feedback').textContent=correct?'��୮.':'�⢥� �� ᮢ���. ����� ������ ���᪠���.';
+      });
+      for(const [button,message] of [['hint',hint],['solution',solution]]){
+        document.querySelector(`#${button}`).addEventListener('click',()=>{
+          const output=document.querySelector('#guidance'); output.hidden=false; output.textContent=message;
+        });
+      }
+      break;
+    }
+    case 'exams':
+      view.innerHTML=`<h1>�஡����</h1><div class="tiles"><article class="tile"><h2>�������ᨨ</h2><p>��樠��� �������ᨨ, ᯥ�䨪�樨 � ����䨪����.</p><a class="button primary" href="${demoUrl}">������ �������ᨨ</a></article><article class="tile"><h2>������ ��ਠ���</h2><p>��㡫�������� ��ਠ��� ��� ���.</p><a class="button" href="${variantsUrl}">������ ��ਠ���</a></article><article class="tile"><h2>����-�७�஢��</h2><p>����᪠� �����ઠ �� ��࠭���� �।����.</p><a class="button" href="#selection/math">����� �७�஢��</a></article></div>`;
+      break;
+    case 'diagnostic':
+      view.innerHTML=`<h1>�������⨪�</h1><p class="page-lead">���⪠� �஡��� �७�஢�� �� ���� �����. ������� ��࠭���� � �⮬ ��㧥�.</p>${subjectLinks('diagnostic',subject.key)}<section class="panel"><h2>${subject.name}</h2>${taskLinks(subset)}<p class="separate"><a class="button" href="#profile">��ᬮ���� �ண���</a></p></section>`;
+      break;
+    case 'profile': {
+      const data=progress();
+      view.innerHTML=`<h1>��� �ண���</h1><p class="page-lead">�������� �७�஢�� � �⮬ ��㧥�.</p><div class="tiles">${subjects.map(item=>{const list=tasks.filter(task=>task[1]===item.key); const n=list.filter(task=>data[task[0]]===true).length;return `<article class="tile"><h2>${item.name}</h2><p>��襭� ${n} �� ${list.length}</p><a class="text-link" href="#practice/${item.key}">�த������ �ࠪ⨪�</a></article>`;}).join('')}</div>`;
+      break;
+    }
+    case 'map':
+      view.innerHTML=`<h1>���� ᠬ���</h1><p class="page-lead">��������� ���஢�� �祡���� ����.</p><div class="map">${months.map((month,index)=>`<div class="island ${index===new Date().getMonth()?'current':''}">${month}</div>`).join('')}</div><p class="separate"><a class="text-link" href="#profile">��ᬮ���� �ண���</a></p>`;
+      break;
+    case 'assistant':
+      view.innerHTML=`<h1>���� � ������</h1><p class="page-lead">���᪠��� � ��蠣��� ࠧ���� � �७�஢��� �ਬ�ࠬ.</p>${subjectLinks('assistant',subject.key)}<section class="panel helper"><h2>${subject.name}</h2><p class="muted">�롥� ������, �⮡� ���஡����� ���᪠���. ������-�� ��� �� ��������.</p>${taskLinks(subset)}</section>`;
+      break;
+    case 'about':
+      view.innerHTML='<h1>� �஥��</h1><section class="panel"><h2>���� ᠬ���</h2><p>��ᯫ�⭠� �����⮢�� � ��� �� ��䨫쭮� ��⥬�⨪�, ���᪮�� ��� � ���ଠ⨪�. ��樠��� ���ਠ�� ����㯭� �� ��뫪�� �� ����.</p></section><section class="panel"><h2>����譨� �������</h2><p>��ᯥ�⭠� �஢�ઠ � ࠧࠡ�⪥.</p></section>';
+      break;
+    default:
+      view.innerHTML=`<section class="hero"><div><h1>���� ����<br>� ���</h1><p>��⮢��� �� ��� �।��⠬ � ������ﬨ ���� � ࠧ��ࠬ� ������.</p><div class="row"><a class="button primary" href="#practice">����� �ࠪ⨪�</a><a class="button" href="#assistant">���� � ������</a></div></div><canvas class="hero-art" width="540" height="412" role="img" aria-label="����ࠩ � ��ᯥ�� �� 䮭� ��᭮�� ᮫��"></canvas></section>${subjectLinks('practice')}<section class="steps" aria-label="�⠯� �����⮢��"><a class="step" href="#diagnostic"><span aria-hidden="true">01</span>�ன�� �������⨪�</a><a class="step" href="#practice"><span aria-hidden="true">02</span>��蠩 �������</a><a class="step" href="#profile"><span aria-hidden="true">03</span>����� �� �ண��ᮬ</a></section>`;
+      drawHero();
+  }
+}
+
+window.addEventListener('hashchange',()=> { render(); window.scrollTo(0,0); });
+render();
+
+
+</script>
+</body>
+</html>
+
