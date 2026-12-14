@@ -1,0 +1,42 @@
+.study-site { min-height: 100vh; background: #fff; color: #141414; }
+.study-site, .study-site * { font-family: Arial, sans-serif; }
+.study-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-bottom: 1px solid #d5d5d5; padding: 14px max(24px, calc((100% - 1220px) / 2)); }
+.study-brand, .study-header nav { display: flex; align-items: center; gap: 20px; }
+.study-brand { font-size: 22px; font-weight: 700; white-space: nowrap; gap: 10px; }
+.study-mark { display: grid; place-items: center; width: 36px; height: 36px; background: #151515; border-radius: 4px; }
+.study-mark::after { content: ""; width: 24px; height: 24px; background: #fff; clip-path: polygon(50% 0,95% 30%,65% 30%,90% 68%,67% 67%,78% 100%,23% 100%,33% 67%,10% 68%,35% 30%,5% 30%); }
+.study-header nav { flex-wrap: wrap; font-size: 16px; }
+.study-header nav a:hover, .study-main > a { color: #a00000; text-decoration: underline; }
+.study-main { max-width: 1268px; padding: 40px 24px 64px; margin: auto; }
+.study-site h1 { margin: 0 0 20px; font-weight: 700; font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -.035em; }
+.study-site h2 { font-size: 25px; font-weight: 700; margin: 0 0 8px; }
+.study-site p { font-size: 18px; margin: 0 0 20px; line-height: 1.5; }
+.study-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 30px; margin-bottom: 32px; }
+.study-hero h1 { font-size: clamp(48px, 8vw, 108px); }
+.study-sun { position: relative; margin-inline: auto; width: min(91%, 405px); aspect-ratio: 1; background: #d90000; border-radius: 50%; overflow: hidden; }
+.study-ronin { position: absolute; inset: 14% 12% 0; background: #161616; clip-path: polygon(55% 0,83% 26%,65% 27%,67% 38%,78% 52%,90% 45%,94% 49%,80% 60%,76% 75%,93% 97%,55% 89%,48% 100%,17% 100%,28% 77%,37% 49%,46% 29%,25% 28%); }
+.study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.study-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 5px; padding: 11px 16px; font-size: 16px; line-height: 1.25; font-weight: 700; text-decoration: none; cursor: pointer; }
+.study-primary, .study-button[aria-pressed="true"] { color: white; background: linear-gradient(#cc0808,#980000); }
+.study-outline { background: white; color: #171717; border-color: #727272; }
+.study-dark { color: #fff; background: #171717; }
+.study-site :focus-visible { outline: 3px solid #880000; outline-offset: 3px; }
+.study-button:disabled { opacity: .6; cursor: default; }
+.study-steps { display: grid; grid-template-columns: 1.17fr 1fr 1fr; gap: 12px; margin-top: 32px; }
+.study-steps a { display: flex; align-items: flex-end; min-height: 130px; position: relative; isolation: isolate; overflow: hidden; padding: 23px; border: 1px solid #222; border-radius: 5px; font-size: clamp(19px, 3vw, 34px); font-weight: 700; text-decoration: none; line-height: 1.12; }
+.study-steps a:first-child { color: white; background: #ad0000; border-color: #ad0000; }
+.study-steps a:last-child { color: white; background: #161616; }
+.study-steps span { position: absolute; z-index: -1; right: 12px; top: -12px; font-size: 104px; font-weight: 700; opacity: .13; }
+.study-panel { border: 1px solid #ccc; padding: 24px; margin: 24px 0; border-radius: 5px; }
+.study-chat { max-width: 760px; }
+.study-chat label { display: block; margin-top: 20px; font-weight: 700; }
+.study-chat textarea { display: block; width: 100%; resize: vertical; color: #141414; background: #fff; border: 1px solid #929292; padding: 12px; margin: 8px 0 12px; border-radius: 5px; }
+.study-chat .study-reply { white-space: pre-wrap; overflow-wrap: anywhere; margin: 20px 0 0; background: #f7eeee; padding: 16px; }
+@media (max-width: 650px) {
+  .study-header { padding: 12px 16px; gap: 12px; }
+  .study-header nav { order: 3; width: 100%; gap: 12px; font-size: 14px; }
+  .study-main { padding: 24px 16px 48px; }
+  .study-hero, .study-steps { grid-template-columns: 1fr; }
+  .study-sun { width: min(72%, 285px); }
+  .study-steps a { min-height: 100px; }
+}

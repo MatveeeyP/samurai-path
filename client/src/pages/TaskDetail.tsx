@@ -150,6 +150,10 @@ export default function TaskDetail() {
               {task.text}
             </div>
 
+            <p style={{ marginBottom: 16 }}>
+              <a href={`/assistant?task=${task.id}`}>Спроси у Самурая</a>
+            </p>
+
             {/* AI Helper Button */}
             <div style={{ marginBottom: 20 }}>
               <button
