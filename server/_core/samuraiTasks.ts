@@ -44,7 +44,15 @@ function extractGuid(html: string, id: string) {
   if (start < 0) return undefined;
   const inputs = html.slice(start).match(/<input\b[^>]*>/gi) ?? [];
   const field = inputs.find(input => /\bname\s*=\s*["']?guid(?=[\s"'>])/i.test(input));
-  return field?.match(/\bvalue\s*=\s*["']?([a-f0-9]{32})(?=[\s"'>])/i)?.[1];
+  const explicit = field?.match(/\bvalue\s*=\s*["']?([a-f0-9]{32})(?=[\s"'>])/i)?.[1];
+  if (explicit) return explicit;
+  // The current bank leaves the form's guid input blank and exposes the
+  // same task identifier on the adjacent favorites control.
+  const info = html.slice(start).match(new RegExp(
+    '<div\\b[^>]*\\bid\\s*=\\s*["\\\']?i' + id + '(?=[\\s"\\\'>])[\\s\\S]*?changeFavour\\(this,\\s*(?:["\\\']|&#39;|&apos;|&quot;)([a-f0-9]{32})',
+    "i",
+  ));
+  return info?.[1];
 }
 
 async function loadQuestion(query: z.infer<typeof taskSchema>, request = bankSession()) {
