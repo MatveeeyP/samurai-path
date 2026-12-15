@@ -29,6 +29,27 @@ body,.top{background:#faf6f0}.study-site,.panel,.tile{border-color:var(--line)}
 .word-count{font-size:14px;color:#625653}.feedback{white-space:pre-wrap;display:block;margin-bottom:12px}.result-list pre,.task-text pre{white-space:pre-wrap}
 blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #9f2526;background:#f8f2ed;font-size:17px}
 @media(min-width:761px){.exam-tiles{grid-template-columns:repeat(3,1fr)}}
+.practice-stack{display:grid;gap:24px;margin-top:22px}
+.task-workspace{display:grid;gap:12px;min-width:0;margin:20px auto 28px}
+.task-workspace:not(.coding-workspace),.task-session:not(.wide-session){max-width:920px;margin-inline:auto}
+.task-head,.question-card,.answer-card,.coding-editor{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fffdfa;box-shadow:0 4px 14px #35272a0b}
+.task-head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:13px 17px}
+.task-label{font-size:18px;font-weight:700}.task-label small{font-size:15px;font-weight:400;color:#665b58}
+.task-origin{font-size:14px;color:#645653}.task-origin a{text-decoration:underline;text-underline-offset:3px}
+.task-columns{display:grid;gap:12px;min-width:0}.task-left{display:grid;gap:12px;align-content:start;min-width:0}
+.coding-workspace .task-columns{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}
+.coding-editor{min-width:0;overflow:hidden}.coding-editor form{margin:0}
+.question-card{overflow:hidden}.ink-toolbar{padding:10px 15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fbf5ef;border-bottom:1px solid var(--line)}
+.ink-toolbar button,.console-tabs button{font:inherit;font-size:14px}.ink-mode,.ink-action,.console-tabs button{padding:5px 8px;min-height:36px;border-radius:6px;border:1px solid transparent;color:#4f3535;background:transparent}.ink-mode{border-color:#d6b8ae;background:#fffdfa;font-weight:700}.ink-action:disabled{opacity:.42;cursor:default}.ink-toolbar button[aria-pressed=true]:not(.ink-color){color:#802127;background:#f6ddd5;border-color:#d9a89a}.ink-colors{display:flex;gap:3px;align-items:center}.ink-color{width:28px;height:34px;border:0;background:transparent;border-radius:5px;display:grid;place-items:center;padding:0}.ink-color::before{content:"";width:16px;height:16px;border:1px solid #2d16182c;border-radius:50%;background:var(--swatch)}.ink-color[aria-pressed=true]::before{outline:2px solid #604446;outline-offset:2px}.ink-color:hover::before{opacity:.8}
+.ink-surface{position:relative;min-width:0}.question-copy{padding:18px 21px 22px;overflow-wrap:anywhere;min-height:130px}.question-copy h2{font-size:clamp(20px,2.1vw,27px);margin:0 0 12px}.question-copy .task-text{font-size:17px;line-height:1.55;margin:0}.question-copy .task-text :last-child{margin-bottom:0}.question-copy img{max-width:100%;height:auto}.question-copy pre{overflow:auto}.ink-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.question-card[data-ink-mode=pen] .ink-canvas,.question-card[data-ink-mode=eraser] .ink-canvas{pointer-events:auto;touch-action:none;cursor:crosshair}.question-card[data-ink-mode=eraser] .ink-canvas{cursor:cell}.ink-status{display:block;height:0;overflow:hidden}
+.answer-card{padding:15px 19px}.answer-card .feedback:empty,.coding-editor .feedback:empty{display:none}.answer-card form:last-child{margin:0}.answer-card .short-answer{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;align-items:end}.short-answer label{grid-column:1/-1;margin:0}.short-answer input{width:100%}.answer-card .card-tools{padding-top:10px;margin-top:10px}.answer-card .card-tools:first-child{padding-top:0;margin-top:0;border:0}
+.task-session{margin:18px auto}.session-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:11px 15px;width:100%;min-width:0}.session-head{display:block;padding:0;overflow:hidden}.session-head .task-head{border:0;box-shadow:none;border-radius:0}.session-nav .exam-picker{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding:2px 3px;scrollbar-width:thin}.session-nav .exam-picker .button{flex:none}.task-head time{font:700 16px Consolas,monospace;font-variant-numeric:tabular-nums;color:#ffe7c0;background:#35272a;border-radius:6px;padding:7px 10px}.session-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.task-session .task-workspace{margin-top:13px}.session-confirm{margin:10px 0 0}.task-session .task-workspace:not(.coding-workspace){max-width:none}
+.editor-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:10px 13px;background:#f4ede7;border-bottom:1px solid var(--line)}.editor-top strong{font-size:15px}.editor-shortcut{font:12px Arial,sans-serif;opacity:.76;margin-left:6px}.code-surface{display:grid;grid-template-columns:auto minmax(0,1fr);background:#fffdfa;min-height:270px}.code-line-numbers{margin:0;padding:12px 8px 12px 11px;text-align:right;font:14px/22px Consolas,monospace;background:#f4eee8;color:#786762;overflow:hidden;height:270px;white-space:pre;user-select:none}.code-surface textarea{box-sizing:border-box;display:block;width:100%;min-width:0;height:270px;resize:vertical;border:0;border-radius:0;margin:0;padding:12px 13px 12px 9px;font:14px/22px Consolas,monospace;white-space:pre;overflow:auto;background:#fffdfa;color:#2d2222;tab-size:4}.code-surface textarea:focus-visible{outline-offset:-2px}
+.console-tabs{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 9px;background:#f4ede7}.console-tabs button[aria-pressed=true]{color:#862527;border-bottom:2px solid #a13234}.console-status{margin-left:auto;font-size:13px;color:#665b58;padding-right:3px}.console-pane{padding:10px 13px;min-height:116px;background:#fcf8f2}.console-pane textarea{box-sizing:border-box;width:100%;background:#fffdfa;padding:7px 9px;border:1px solid var(--line);border-radius:5px;font:14px/1.5 Consolas,monospace;resize:vertical}.console-pane output{display:block;white-space:pre-wrap;overflow:auto;max-height:210px;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}.editor-bottom{padding:10px 13px;border-top:1px solid var(--line)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:850px){.coding-workspace .task-columns{grid-template-columns:1fr}.question-copy{padding:15px 16px 18px}.ink-toolbar{padding:9px 11px}.code-surface,.code-surface textarea,.code-line-numbers{min-height:230px;height:230px}}
+@media(max-width:460px){.answer-card .short-answer{grid-template-columns:1fr}.task-head{padding:11px 12px}.session-nav .exam-picker{order:2;flex-basis:100%}.task-origin{font-size:13px}.ink-toolbar{gap:4px}.ink-toolbar button{font-size:13px}.ink-color{width:24px}.editor-shortcut{display:none}}
+
 </style>
   
 </head>
@@ -43,6 +64,7 @@ blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #9f2526;backg
   <main id="view"></main>
   <footer><span>&#1055;&#1091;&#1090;&#1100; &#1089;&#1072;&#1084;&#1091;&#1088;&#1072;&#1103;</span><a href="#about">&#1054; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1077;</a><a href="https://fipi.ru/ege">&#1060;&#1048;&#1055;&#1048;</a></footer>
 <script type="module">
+
 const subjects = [
   { name: '\u041f\u0440\u043e\u0444\u0438\u043b\u044c\u043d\u0430\u044f \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0430', key: 'math', project: 'AC437B34557F88EA4115D2F374B0A07B' },
   { name: '\u0420\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a', key: 'russian', project: 'AF0ED3F2557F8FFC4C06F80B6803FD26' },
@@ -173,6 +195,7 @@ function answerValue(value, id) {
     : clean;
 }
 function bindAnswers() {
+  mountTaskDrawings();
   view.querySelectorAll('form[data-task]').forEach(form => form.addEventListener('submit', event => {
     event.preventDefault();
     const [id,,,,answer] = tasks.find(item => item[0] === form.dataset.task);
@@ -187,29 +210,6 @@ function bindAnswers() {
     record(id,correct);
     output.textContent = correct ? '\u0412\u0435\u0440\u043d\u043e.' : '\u041e\u0442\u0432\u0435\u0442 \u043d\u0435 \u0441\u043e\u0432\u043f\u0430\u043b. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0438\u043b\u0438 \u043e\u0442\u043a\u0440\u043e\u0439 \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0443.';
   }));
-}
-function practiceCard(task) {
-  const [id,subjectKey,title,condition,answer,hint,solution,origin] = task;
-  const source = origin === 'demo' ? demoUrl : bankLink(subjectFor(subjectKey));
-  const tag = origin === 'demo' ? '\u0424\u0418\u041f\u0418 \u00b7 \u0434\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u044f \u0415\u0413\u042d-2027' : origin==='bank'?'\u041e\u0442\u043a\u0440\u044b\u0442\u044b\u0439 \u0431\u0430\u043d\u043a \u0424\u0418\u041f\u0418':'\u0410\u0432\u0442\u043e\u0440\u0441\u043a\u043e\u0435 \u0437\u0430\u0434\u0430\u043d\u0438\u0435';
-  const code = /^[A-F0-9]{6}$/.test(id) ? ' \u00b7 ' + id : '';
-  return `<article class="panel practice-card">
-    <span class="tag">${tag}${code}</span>
-    <h2>${title}</h2><div class="task-text">${condition}</div>
-    ${answer === null
-      ? `<form data-extended="${id}">${extendedEditor('answer-'+id,extendedKind(task))}
-         ${extendedKind(task)==='code'?pythonControls(id):''}
-         <button class="button primary">${document.documentElement.hasAttribute('data-samurai-api')?'\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0443 \u0421\u0430\u043c\u0443\u0440\u0430\u044f':'\u0421\u0430\u043c\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435'}</button><output class="feedback" aria-live="polite"></output></form>`
-      : `<form data-task="${id}"><label for="answer-${id}">\u0412\u0430\u0448 \u043e\u0442\u0432\u0435\u0442</label>
-         <div class="row"><input required id="answer-${id}" name="answer" autocomplete="off" maxlength="60">
-         <button class="button primary">\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c</button></div><output class="feedback" aria-live="polite"></output></form>`}
-    <div class="card-tools separate">
-      <details><summary>\u0414\u0430\u0439 \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0443</summary><p>${hint}</p></details>
-      <details><summary>\u0420\u0430\u0437\u0431\u0435\u0440\u0438 \u0440\u0435\u0448\u0435\u043d\u0438\u0435</summary><p>${solution}</p></details>
-      ${answer === null ? '' : `<details><summary>${origin === 'demo' ? '\u041e\u0442\u0432\u0435\u0442 \u0434\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u0438' : '\u041e\u0442\u0432\u0435\u0442'}</summary><p>${answer}</p></details>`}
-      ${origin ? `<a class="text-link" href="${source}" target="_blank" rel="noopener">\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0424\u0418\u041f\u0418</a>` : ''}
-    </div>
-  </article>`;
 }
 function taskLinks(items) {
   return `<ul class="task-list">${items.map(([id,,name]) => `<li><a href="#task/${id}">${name}</a></li>`).join('')}</ul>`;
@@ -245,6 +245,8 @@ function drawHero() {
 
 function render() {
   clearInterval(timer);
+  inkResizeObserver?.disconnect();
+  editorResizeObserver?.disconnect();
   const [route, key, option] = location.hash.slice(1).split('/');
   const subject = subjectFor(key);
   const subset = selectedCatalog(subject);
@@ -264,7 +266,7 @@ function render() {
       view.innerHTML = `<h1>\u041f\u0440\u0430\u043a\u0442\u0438\u043a\u0430</h1>${subjectLinks('practice',subject.key)}
         <section class="practice-heading"><h2>${subject.name} \u00b7 ${subset.length} \u0437\u0430\u0434\u0430\u043d\u0438\u0439</h2>
         <div class="row">${Object.entries(tabs).map(([id,label])=>`<a class="button ${filter===id?'primary':''}" href="#practice/${subject.key}/${id}-1">${label}</a>`).join('')}<a class="text-link" href="#full-bank/${subject.key}">\u041f\u043e\u043b\u043d\u044b\u0439 \u0431\u0430\u043d\u043a \u0424\u0418\u041f\u0418</a></div></section>
-        ${filtered.slice((page-1)*5,page*5).map(practiceCard).join('')}
+        <section class="practice-stack" aria-label="\u0417\u0430\u0434\u0430\u043d\u0438\u044f">${filtered.slice((page-1)*5,page*5).map(practiceCard).join('')}</section>
         ${totalPages>1?`<nav class="row paging" aria-label="\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u044b \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430">${paging}</nav>`:''}`;
       bindAnswers();
       bindExtendedDrafts();
@@ -400,8 +402,8 @@ function bindExtendedDrafts() {
     form.addEventListener('submit',async event=>{
       event.preventDefault();
       if (!field.value.trim()) { field.focus(); return; }
-      const button=form.querySelector('button'); button.disabled=true;
-      try { await reviewWork(task,field.value,form.querySelector('output')); }
+      const button=form.querySelector('button[type="submit"]'); button.disabled=true;
+      try { await reviewWork(task,field.value,form.querySelector('output.feedback:not([data-python-output])')); }
       finally { button.disabled=false; }
     });
   });
@@ -453,6 +455,8 @@ function examResults(subject,mode,session,items) {
 
 function showExam(subject,mode) {
   clearInterval(timer);
+  inkResizeObserver?.disconnect();
+  editorResizeObserver?.disconnect();
   if (mode!=='fipi') mode='training';
   const saved=safeRead(examsKey)[examStorageKey(subject,mode)];
   const session=saved || newExam(subject,mode);
@@ -471,13 +475,13 @@ function showExam(subject,mode) {
   if (session.finished) { examResults(subject,mode,session,items); return; }
   if (session.endsAt && Date.now()>=session.endsAt) { finish(); return; }
   const task=items[session.current] || items[0];
-  const answer=session.answers[task[0]] || '';
-  const editor=task[4]===null
-    ? extendedEditor('exam-answer',extendedKind(task),answer)
-    : `<label for="exam-answer">\u0412\u0430\u0448 \u043e\u0442\u0432\u0435\u0442</label><input id="exam-answer" maxlength="12000" value="${escapeText(answer)}" autocomplete="off">`;
-  view.innerHTML=`<p><a class="text-link" href="#exams/${subject.key}">\u041a \u043f\u0440\u043e\u0431\u043d\u0438\u043a\u0430\u043c</a></p><div class="exam-title"><h1>${mode==='fipi'?'\u041f\u043e\u0434\u0431\u043e\u0440\u043a\u0430 \u0424\u0418\u041f\u0418':'\u041f\u0440\u043e\u0431\u043d\u044b\u0439 \u044d\u043a\u0437\u0430\u043c\u0435\u043d'}</h1>${session.endsAt?'<time id="exam-time"></time>':''}</div><p class="page-lead">${subject.name}</p><div class="exam-picker" aria-label="\u041d\u043e\u043c\u0435\u0440\u0430 \u0437\u0430\u0434\u0430\u043d\u0438\u0439">${items.map((item,index)=>`<button type="button" class="button ${index===session.current?'primary':''}" data-index="${index}" aria-label="\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${index+1}${session.answers[item[0]]?' \u2014 \u043e\u0442\u0432\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d':''}">${index+1}${session.answers[item[0]]?' \u2713':''}</button>`).join('')}</div><article class="panel"><h2>${task[2]}</h2><p class="task-text">${task[3]}</p>${editor}<div class="row separate"><button type="button" class="button" id="previous-task" ${session.current===0?'disabled':''}>\u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0435</button><button type="button" class="button primary" id="next-task" ${session.current===items.length-1?'disabled':''}>\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435</button><button type="button" class="button" id="finish-exam">\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u043f\u0440\u043e\u0431\u043d\u0438\u043a</button></div><p id="finish-confirm" hidden>\u041f\u043e\u0441\u043b\u0435 \u0441\u0434\u0430\u0447\u0438 \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430. <button class="button primary" id="confirm-exam" type="button">\u0421\u0434\u0430\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442</button></p></article>`;
+  view.innerHTML=examWorkspace(subject,mode,session,items,task);
+  mountTaskDrawings();
+  const active=view.querySelector('.exam-picker [aria-current]');
+  if (active) active.parentElement.scrollLeft=Math.max(0,active.offsetLeft-active.parentElement.offsetLeft-64);
   const input=view.querySelector('#exam-answer');
   watchWordCount(input);
+  bindPython(view,input);
   input.addEventListener('input',()=>{
     session.answers[task[0]]=input.value;
     saveExam(subject,mode,session);
@@ -574,24 +578,308 @@ function runGuestPython(code,input) {
   });
 }
 
-function pythonControls(id) {
-  return `<div class="python-controls"><label for="stdin-${id}">\u0412\u0445\u043e\u0434\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u0434\u043b\u044f \u0437\u0430\u043f\u0443\u0441\u043a\u0430</label><textarea rows="2" id="stdin-${id}" maxlength="1000" spellcheck="false" placeholder="\u041f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044e \u043d\u0430 \u0441\u0442\u0440\u043e\u043a\u0443"></textarea><button type="button" class="button" data-python-run>\u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c Python</button><output class="feedback" data-python-output aria-live="polite"></output></div>`;
+const inkPalette = [
+  ['#ac2832','\u041a\u0440\u0430\u0441\u043d\u044b\u0439'], ['#215dc0','\u0421\u0438\u043d\u0438\u0439'], ['#147b50','\u0417\u0435\u043b\u0451\u043d\u044b\u0439'],
+  ['#d4780d','\u041e\u0440\u0430\u043d\u0436\u0435\u0432\u044b\u0439'], ['#7439ac','\u0424\u0438\u043e\u043b\u0435\u0442\u043e\u0432\u044b\u0439'],
+];
+const inkStorageKey = 'samurai.ink.v1';
+const inkDrafts = safeRead(inkStorageKey);
+const inkScale = 4096;
+let inkResizeObserver;
+
+function conditionDrawing(task, key) {
+  const [,,title,condition] = task;
+  return `<section class="question-card" data-drawing="${key}">
+    <div class="ink-toolbar" role="group" aria-label="\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u0432\u0435\u0440\u0445 \u0437\u0430\u0434\u0430\u043d\u0438\u044f">
+      <button type="button" class="ink-mode" data-ink-pen aria-pressed="false">\u0420\u0438\u0441\u043e\u0432\u0430\u0442\u044c</button>
+      <div class="ink-colors" role="group" aria-label="\u0426\u0432\u0435\u0442 \u043f\u0435\u0440\u0430">${inkPalette.map(([color,name],i)=>`<button type="button" class="ink-color" style="--swatch:${color}" data-ink-color="${i}" aria-label="${name}" title="${name}" aria-pressed="${i===0}"></button>`).join('')}</div>
+      <button type="button" class="ink-action" data-ink-eraser aria-pressed="false">\u041b\u0430\u0441\u0442\u0438\u043a</button>
+      <button type="button" class="ink-action" data-ink-undo disabled>\u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c</button>
+      <button type="button" class="ink-action" data-ink-clear disabled>\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c</button>
+    </div>
+    <div class="ink-surface">
+      <div class="question-copy"><h2>${title}</h2><div class="task-text">${condition}</div></div>
+      <canvas class="ink-canvas" aria-hidden="true"></canvas>
+    </div>
+    <span class="ink-status" role="status"></span>
+  </section>`;
 }
 
-function bindPython(form, field) {
-  const button=form.querySelector('[data-python-run]');
+function bindInkBoard(board) {
+  const key=board.dataset.drawing;
+  const surface=board.querySelector('.ink-surface');
+  const canvas=board.querySelector('canvas');
+  const brush=canvas.getContext('2d');
+  if (!brush) return;
+  let strokes=Array.isArray(inkDrafts[key]?.strokes) ? inkDrafts[key].strokes.slice() : [];
+  let cleared;
+  let mode='off';
+  let color=0;
+  let pointer;
+  let stroke;
+  let size={width:0,height:0,ratio:1};
+  const pen=board.querySelector('[data-ink-pen]');
+  const eraser=board.querySelector('[data-ink-eraser]');
+  const undo=board.querySelector('[data-ink-undo]');
+  const clear=board.querySelector('[data-ink-clear]');
+  const status=board.querySelector('.ink-status');
+  const colors=Array.from(board.querySelectorAll('[data-ink-color]'));
+
+  function updateTools() {
+    board.dataset.inkMode=mode;
+    pen.setAttribute('aria-pressed',String(mode==='pen'));
+    eraser.setAttribute('aria-pressed',String(mode==='eraser'));
+    pen.textContent=mode==='pen'?'\u041f\u0435\u0440\u043e \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u043e':'\u0420\u0438\u0441\u043e\u0432\u0430\u0442\u044c';
+    colors.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===color)));
+    undo.disabled=!strokes.length && !cleared;
+    clear.disabled=!strokes.length;
+  }
+
+  function save() {
+    if (strokes.length) inkDrafts[key]={updatedAt:Date.now(),strokes};
+    else delete inkDrafts[key];
+    const newest=Object.entries(inkDrafts).sort((a,b)=>b[1].updatedAt-a[1].updatedAt);
+    let size=0;
+    newest.forEach(([id,entry],index)=>{
+      size+=JSON.stringify(entry).length;
+      if(index>=40 || size>2000000) delete inkDrafts[id];
+    });
+    safeSave(inkStorageKey,inkDrafts);
+  }
+
+  function coordinate(point) {
+    return [point[0]*size.width/inkScale,point[1]*size.height/inkScale];
+  }
+
+  function drawLine(item,previous,current) {
+    const [x,y]=coordinate(current);
+    const erasing=item.kind==='eraser';
+    const tint=inkPalette[item.color]?.[0] ?? inkPalette[0][0];
+    brush.globalCompositeOperation=erasing?'destination-out':'source-over';
+    brush.strokeStyle=tint;
+    brush.fillStyle=tint;
+    brush.lineWidth=erasing?21:3;
+    brush.beginPath();
+    if (previous) {
+      brush.moveTo(...coordinate(previous));
+      brush.lineTo(x,y);
+      brush.stroke();
+    } else {
+      brush.arc(x,y,brush.lineWidth/2,0,Math.PI*2);
+      brush.fill();
+    }
+  }
+
+  function redraw() {
+    brush.setTransform(size.ratio,0,0,size.ratio,0,0);
+    brush.clearRect(0,0,size.width,size.height);
+    brush.lineCap='round';
+    brush.lineJoin='round';
+    const visible=stroke ? [...strokes,stroke] : strokes;
+    visible.forEach(item=>item.points.forEach((point,index)=>drawLine(item,item.points[index-1],point)));
+  }
+
+  function resize() {
+    const width=surface.clientWidth;
+    const height=surface.clientHeight;
+    const ratio=Math.min(window.devicePixelRatio || 1,2);
+    if (!width || !height || (width===size.width && height===size.height && ratio===size.ratio)) return;
+    size={width,height,ratio};
+    canvas.width=Math.round(width*ratio);
+    canvas.height=Math.round(height*ratio);
+    redraw();
+  }
+
+  function pointAt(event,rect) {
+    const constrain=value=>Math.round(Math.max(0,Math.min(1,value))*inkScale);
+    return [constrain((event.clientX-rect.left)/rect.width),constrain((event.clientY-rect.top)/rect.height)];
+  }
+
+  function extend(events) {
+    const rect=canvas.getBoundingClientRect();
+    for (const event of events) {
+      const current=pointAt(event,rect);
+      const previous=stroke.points.at(-1);
+      if (previous && Math.hypot((current[0]-previous[0])*size.width/inkScale,(current[1]-previous[1])*size.height/inkScale)<1.2) continue;
+      if (stroke.points.length>=1024) break;
+      stroke.points.push(current);
+      drawLine(stroke,previous,current);
+    }
+  }
+
+  function complete(event) {
+    if (event.pointerId!==pointer) return;
+    if (event.type==='pointerup') extend([event]);
+    const id=pointer;
+    pointer=undefined;
+    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    if (stroke.points.length) {
+      strokes.push(stroke);
+      cleared=undefined;
+      save();
+    }
+    stroke=undefined;
+    updateTools();
+  }
+
+  canvas.addEventListener('pointerdown',event=>{
+    if (mode==='off' || pointer!==undefined || event.button!==0) return;
+    if (strokes.length>=80) { status.textContent='\u0414\u043e\u0441\u0442\u0438\u0433\u043d\u0443\u0442 \u043b\u0438\u043c\u0438\u0442 \u0448\u0442\u0440\u0438\u0445\u043e\u0432. \u0423\u0434\u0430\u043b\u0438 \u043b\u0438\u0448\u043d\u0438\u0435 \u043f\u043e\u043c\u0435\u0442\u043a\u0438.'; return; }
+    event.preventDefault();
+    resize();
+    pointer=event.pointerId;
+    canvas.setPointerCapture(pointer);
+    stroke={kind:mode,color,points:[]};
+    extend([event]);
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if (event.pointerId!==pointer) return;
+    const samples=event.getCoalescedEvents?.();
+    extend(samples?.length ? samples : [event]);
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(type,complete);
+  pen.addEventListener('click',()=>{mode=mode==='pen'?'off':'pen';status.textContent='';updateTools();});
+  eraser.addEventListener('click',()=>{mode=mode==='eraser'?'off':'eraser';status.textContent='';updateTools();});
+  colors.forEach((button,index)=>button.addEventListener('click',()=>{color=index;mode='pen';status.textContent='';updateTools();}));
+  undo.addEventListener('click',()=>{
+    if (cleared) {strokes=cleared;cleared=undefined;}
+    else strokes.pop();
+    status.textContent='\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043e\u0442\u043c\u0435\u043d\u0435\u043d\u043e.';
+    redraw();save();updateTools();
+  });
+  clear.addEventListener('click',()=>{
+    cleared=strokes;
+    strokes=[];
+    status.textContent='\u041f\u043e\u043c\u0435\u0442\u043a\u0438 \u043e\u0447\u0438\u0449\u0435\u043d\u044b.';
+    redraw();save();updateTools();
+  });
+  board.addEventListener('keydown',event=>{
+    if (event.key==='Escape') {mode='off';updateTools();}
+  });
+
+  inkResizeObserver ??= new ResizeObserver(entries=>entries.forEach(entry=>entry.target.inkResize?.()));
+  surface.inkResize=resize;
+  inkResizeObserver.observe(surface);
+  resize();
+  updateTools();
+}
+
+function mountTaskDrawings() {
+  inkResizeObserver?.disconnect();
+  view.querySelectorAll('[data-drawing]').forEach(bindInkBoard);
+}
+
+function taskOrigin(task) {
+  const [id,subjectKey,,,,,,origin]=task;
+  if (!origin) return '<span class="task-origin">\u0410\u0432\u0442\u043e\u0440\u0441\u043a\u043e\u0435 \u0437\u0430\u0434\u0430\u043d\u0438\u0435</span>';
+  const href=origin==='demo' ? demoUrl : bankLink(subjectFor(subjectKey));
+  const label=origin==='demo' ? '\u0414\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u044f \u0424\u0418\u041f\u0418' : /^[A-F0-9]{6}$/.test(id) ? `\u0424\u0418\u041f\u0418 \u00b7 ${id}` : '\u0411\u0430\u043d\u043a \u0424\u0418\u041f\u0418';
+  return `<span class="task-origin"><a href="${href}" target="_blank" rel="noopener">${label}</a></span>`;
+}
+
+function practiceNumber(task) {
+  const catalog=selectedCatalog(subjectFor(task[1]));
+  const index=catalog.indexOf(task);
+  return index<0 ? '\u0417\u0430\u0434\u0430\u043d\u0438\u0435' : `\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${index+1} <small>\u0438\u0437 ${catalog.length}</small>`;
+}
+
+function practiceSupport(task) {
+  const [,,,,answer,hint,solution,origin]=task;
+  return `<div class="card-tools separate">
+    <details><summary>\u0414\u0430\u0439 \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0443</summary><p>${hint}</p></details>
+    <details><summary>\u0420\u0430\u0437\u0431\u0435\u0440\u0438 \u0440\u0435\u0448\u0435\u043d\u0438\u0435</summary><p>${solution}</p></details>
+    ${answer===null ? '' : `<details><summary>${origin==='demo'?'\u041e\u0442\u0432\u0435\u0442 \u0434\u0435\u043c\u043e\u0432\u0435\u0440\u0441\u0438\u0438':'\u041e\u0442\u0432\u0435\u0442'}</summary><p>${answer}</p></details>`}
+  </div>`;
+}
+
+function reviewButton() {
+  return `<button type="submit" class="button primary">${document.documentElement.hasAttribute('data-samurai-api')?'\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0443 \u0421\u0430\u043c\u0443\u0440\u0430\u044f':'\u0421\u0430\u043c\u043e\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435'}</button><output class="feedback" aria-live="polite"></output>`;
+}
+
+function codeWorkbench(id, code='', showReview=false) {
+  return `<div class="editor-top"><strong>Python</strong><button type="button" class="button dark" data-python-run>\u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c Python <span class="editor-shortcut" aria-hidden="true">Ctrl + Enter</span></button></div>
+    <div class="code-surface"><pre class="code-line-numbers" aria-hidden="true">1</pre><label for="${id}" class="visually-hidden">\u041a\u043e\u0434 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u043d\u0430 Python</label><textarea id="${id}" name="answer" rows="12" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="# \u041d\u0430\u043f\u0438\u0448\u0438 \u043a\u043e\u0434 \u043d\u0430 Python">${escapeText(code)}</textarea></div>
+    <div class="console-tabs" role="group" aria-label="\u041a\u043e\u043d\u0441\u043e\u043b\u044c Python"><button type="button" aria-pressed="true" data-console="output">\u0412\u044b\u0432\u043e\u0434</button><button type="button" aria-pressed="false" data-console="input">\u0412\u0432\u043e\u0434</button><span class="console-status" role="status">\u0413\u043e\u0442\u043e\u0432\u043e \u043a \u0437\u0430\u043f\u0443\u0441\u043a\u0443</span></div>
+    <div class="console-pane" data-pane="output"><output data-python-output aria-live="polite">\u0417\u0434\u0435\u0441\u044c \u043f\u043e\u044f\u0432\u0438\u0442\u0441\u044f \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b.</output></div>
+    <div class="console-pane python-controls" data-pane="input" hidden><label for="stdin-${id}">\u0412\u0445\u043e\u0434\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435 \u0434\u043b\u044f \u0437\u0430\u043f\u0443\u0441\u043a\u0430</label><textarea rows="3" id="stdin-${id}" maxlength="1000" spellcheck="false" placeholder="\u041f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044e \u043d\u0430 \u0441\u0442\u0440\u043e\u043a\u0443"></textarea></div>
+    ${showReview?`<div class="editor-bottom">${reviewButton()}</div>`:''}`;
+}
+
+function practiceCard(task) {
+  const [id,,,,answer]=task;
+  const kind=answer===null ? extendedKind(task) : 'short';
+  const condition=conditionDrawing(task,`practice:${id}`);
+  const header=`<header class="task-head"><div class="task-label">${practiceNumber(task)}</div>${taskOrigin(task)}</header>`;
+  if (kind==='code') {
+    return `<article class="task-workspace coding-workspace">${header}<div class="task-columns"><div class="task-left">${condition}<div class="answer-card">${practiceSupport(task)}</div></div><div class="coding-editor"><form data-extended="${id}">${codeWorkbench('answer-'+id,'',true)}</form></div></div></article>`;
+  }
+  const response=answer===null
+    ? `<form data-extended="${id}">${extendedEditor('answer-'+id,kind)}${reviewButton()}</form>`
+    : `<form data-task="${id}"><div class="short-answer"><label for="answer-${id}">\u0412\u0430\u0448 \u043e\u0442\u0432\u0435\u0442</label><input required id="answer-${id}" name="answer" autocomplete="off" maxlength="60" placeholder="\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043e\u0442\u0432\u0435\u0442"><button type="submit" class="button primary">\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c</button></div><output class="feedback" aria-live="polite"></output></form>`;
+  return `<article class="task-workspace">${header}${condition}<div class="answer-card">${response}${practiceSupport(task)}</div></article>`;
+}
+
+function bindPython(root, field) {
+  const button=root.querySelector('[data-python-run]');
   if (!button) return;
+  const output=root.querySelector('[data-python-output]');
+  const consoleStatus=root.querySelector('.console-status');
+  const input=root.querySelector('.python-controls textarea');
+  const gutter=root.querySelector('.code-line-numbers');
+  const tabs=Array.from(root.querySelectorAll('[data-console]'));
+  const panes=Array.from(root.querySelectorAll('[data-pane]'));
+  function showPane(name) {
+    tabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.console===name)));
+    panes.forEach(pane=>pane.hidden=pane.dataset.pane!==name);
+  }
+  function syncGutter() {
+    const lines=field.value.split('\n').length;
+    gutter.textContent=Array.from({length:lines},(_,i)=>String(i+1)).join('\n');
+    gutter.style.height=`${field.offsetHeight}px`;
+    gutter.scrollTop=field.scrollTop;
+  }
+  tabs.forEach(tab=>tab.addEventListener('click',()=>showPane(tab.dataset.console)));
+  field.addEventListener('input',syncGutter);
+  field.addEventListener('scroll',()=>{gutter.scrollTop=field.scrollTop;});
+  field.addEventListener('keydown',event=>{
+    if (event.key!=='Enter' || !(event.ctrlKey || event.metaKey)) return;
+    event.preventDefault();
+    button.click();
+  });
+  editorResizeObserver ??= new ResizeObserver(entries=>entries.forEach(entry=>entry.target.updateCodeGutter?.()));
+  field.updateCodeGutter=syncGutter;
+  editorResizeObserver.observe(field);
+  syncGutter();
   button.addEventListener('click',async()=>{
     if (!field.value.trim()) {field.focus();return;}
-    const output=form.querySelector('[data-python-output]');
-    const input=form.querySelector('.python-controls textarea').value;
+    showPane('output');
     button.disabled=true;
+    consoleStatus.textContent='\u0412\u044b\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f';
     output.textContent='\u0417\u0430\u043f\u0443\u0441\u043a\u0430\u044e Python\u2026';
     try {
-      const result=await runGuestPython(field.value,input);
+      const result=await runGuestPython(field.value,input.value);
       output.textContent=[result.output,result.error].filter(Boolean).join('\n') || '\u041f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043b\u0430\u0441\u044c \u0431\u0435\u0437 \u0432\u044b\u0432\u043e\u0434\u0430.';
-    } finally { button.disabled=false; }
+      consoleStatus.textContent=result.error?'\u041e\u0448\u0438\u0431\u043a\u0430':'\u0413\u043e\u0442\u043e\u0432\u043e';
+    } finally {button.disabled=false;}
   });
+}
+
+let editorResizeObserver;
+
+function examWorkspace(subject,mode,session,items,task) {
+  const answer=session.answers[task[0]] || '';
+  const kind=task[4]===null ? extendedKind(task) : 'short';
+  const coding=kind==='code';
+  const taskControls=`<button type="button" class="button" id="previous-task" ${session.current===0?'disabled':''}>\u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0435</button><div class="exam-picker" aria-label="\u041d\u043e\u043c\u0435\u0440\u0430 \u0437\u0430\u0434\u0430\u043d\u0438\u0439">${items.map((item,index)=>`<button type="button" class="button ${index===session.current?'primary':''}" data-index="${index}" ${index===session.current?'aria-current="step"':''} aria-label="\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${index+1}${session.answers[item[0]]?' \u2014 \u043e\u0442\u0432\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d':''}">${index+1}${session.answers[item[0]]?' \u2713':''}</button>`).join('')}</div><button type="button" class="button" id="next-task" ${session.current===items.length-1?'disabled':''}>\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0435</button><button type="button" class="button dark" id="finish-exam">\u0417\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u043f\u0440\u043e\u0431\u043d\u0438\u043a</button>`;
+  const header=`<div class="session-head task-head"><div class="session-nav">${taskControls}</div><header class="task-head"><div class="task-label">\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${session.current+1} <small>\u0438\u0437 ${items.length}</small></div><div class="session-meta">${taskOrigin(task)}${session.endsAt?'<time id="exam-time" aria-label="\u041e\u0441\u0442\u0430\u0432\u0448\u0435\u0435\u0441\u044f \u0432\u0440\u0435\u043c\u044f"></time>':''}</div></header></div>`;
+  const condition=conditionDrawing(task,`exam:${subject.key}:${mode}:${session.startedAt}:${task[0]}`);
+  const nonCodeAnswer=kind==='short'
+    ? `<div class="short-answer"><label for="exam-answer">\u0412\u0430\u0448 \u043e\u0442\u0432\u0435\u0442</label><input id="exam-answer" maxlength="60" value="${escapeText(answer)}" autocomplete="off" placeholder="\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043e\u0442\u0432\u0435\u0442"></div>`
+    : extendedEditor('exam-answer',kind,answer);
+  const body=coding
+    ? `<div class="task-columns"><div class="task-left">${condition}</div><div class="coding-editor">${codeWorkbench('exam-answer',answer)}</div></div>`
+    : `${condition}<div class="answer-card">${nonCodeAnswer}</div>`;
+  return `<div class="task-session ${coding?'wide-session':''}"><p><a class="text-link" href="#exams/${subject.key}">\u041a \u043f\u0440\u043e\u0431\u043d\u0438\u043a\u0430\u043c</a></p><h1>${mode==='fipi'?'\u041f\u043e\u0434\u0431\u043e\u0440\u043a\u0430 \u0424\u0418\u041f\u0418':'\u041f\u0440\u043e\u0431\u043d\u044b\u0439 \u044d\u043a\u0437\u0430\u043c\u0435\u043d'}</h1><p class="page-lead">${subject.name}</p>${header}<p class="session-confirm answer-card" id="finish-confirm" hidden>\u041f\u043e\u0441\u043b\u0435 \u0441\u0434\u0430\u0447\u0438 \u043e\u0442\u043a\u0440\u043e\u0435\u0442\u0441\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430. <button class="button primary" id="confirm-exam" type="button">\u0421\u0434\u0430\u0442\u044c \u0432\u0430\u0440\u0438\u0430\u043d\u0442</button></p><article class="task-workspace ${coding?'coding-workspace':''}">${body}</article></div>`;
 }
 
 window.addEventListener('hashchange',()=> { render(); window.scrollTo(0,0); });
@@ -606,6 +894,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   location.hash = target.hash;
 });
+
 
 
 
