@@ -6,9 +6,9 @@ import { trpc } from "@/lib/trpc";
 import "./study.css";
 
 const subjects = [
-  { title: "Профильная математика", slug: "math", project: "AC437B34557F88EA4115D2F374B0A07B" },
-  { title: "Русский язык", slug: "russian", project: "AF0ED3F2557F8FFC4C06F80B6803FD26" },
-  { title: "Информатика", slug: "informatics", project: "B9ACA5BBB2E19E434CD6BEC25284C67F" },
+  { title: "Профильная математика", slug: "math" },
+  { title: "Русский язык", slug: "russian" },
+  { title: "Информатика", slug: "informatics" },
 ];
 
 function StudyLayout({ children }: { children: ReactNode }) {
@@ -64,7 +64,7 @@ export function StudyHome() {
 export function StudyPractice() {
   const selected = new URLSearchParams(window.location.search).get("subject");
   const [subject, setSubject] = useState(subjects.find(item => item.slug === selected) ?? subjects[0]);
-  const source = `https://ege.fipi.ru/bank/index.php?proj=${subject.project}`;
+  const source = `/samurai/#practice/${subject.slug}`;
   return (
     <StudyLayout>
       <h1>Практика</h1>
@@ -75,13 +75,12 @@ export function StudyPractice() {
       </div>
       <section className="study-panel">
         <h2>{subject.title}</h2>
-        <p>Официальный банк заданий ЕГЭ.</p>
+        <p>50 заданий открытого банка ФИПИ по выбранному предмету.</p>
         <div className="study-actions">
-          <a href={source} className="study-button study-primary">Открыть банк ФИПИ</a>
+          <a href={source} className="study-button study-primary">Начать практику</a>
           <Link href="/assistant" className="study-button study-outline">Спроси у Самурая</Link>
         </div>
       </section>
-      <Link href="/practice/local">Тренировочный каталог проекта</Link>
     </StudyLayout>
   );
 }
@@ -91,9 +90,7 @@ export function StudyVariants() {
     <StudyLayout>
       <h1>Пробники ЕГЭ</h1>
       <section className="study-steps" aria-label="Варианты">
-        <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">Демоверсии ЕГЭ</a>
-        <a href="https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege/otkrytyye-varianty-kim-ege">Открытые варианты ФИПИ</a>
-        <Link href="/variants/local">Тренировочные варианты</Link>
+        <a href="/samurai/#exams">Решать пробники из заданий ФИПИ</a>
       </section>
     </StudyLayout>
   );
