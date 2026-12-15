@@ -70,6 +70,7 @@ blockquote{margin:0 0 16px;padding:12px 16px;border-left:3px solid #9f2526;backg
 [data-samurai-help] output{white-space:pre-wrap}
 @media(max-width:600px){.official-question,.official-question.official-long,.coding-workspace .official-question{height:62vh;min-height:320px}.task-clock output{font-size:15px}}
 
+[data-short-answer] label{display:block;font-weight:700;margin-bottom:8px}[data-short-answer] input{flex:1;min-width:120px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:6px}[data-short-answer] .muted{margin:8px 0 0;font-size:14px}
 </style>
   
 </head>
@@ -861,8 +862,14 @@ function officialQuestion(subject, item, key, index, length) {
   const coding = subject.key === 'informatics';
   const frame = `<iframe class="official-question${item.extended?' official-long':''}" title="\u0417\u0430\u0434\u0430\u043d\u0438\u0435 \u0424\u0418\u041f\u0418 ${item.id}" src="${fipiQuestion(subject, item.id)}" referrerpolicy="no-referrer"></iframe>`;
   const editor = coding ? `<div class="coding-editor" hidden>${codeWorkbench('program-'+item.id, key)}</div>` : '';
+  const saved = safeRead(responseDrafts)[key] || "";
   const draft = item.extended && !coding
-    ? `<section class="answer-card">${extendedEditor('response-'+item.id, subject.key === 'russian' ? 'essay' : 'math', safeRead(responseDrafts)[key] || '')}<p class="muted">\u0427\u0435\u0440\u043d\u043e\u0432\u0438\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u044d\u0442\u043e\u043c \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.</p></section>` : '';
+    ? `<section class="answer-card">${extendedEditor("response-"+item.id, subject.key === "russian" ? "essay" : "math", saved)}<p class="muted">\u0427\u0435\u0440\u043d\u043e\u0432\u0438\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u044d\u0442\u043e\u043c \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.</p></section>`
+    : `<form class="answer-card" data-short-answer><label for="response-${item.id}">\u041c\u043e\u0439 \u043e\u0442\u0432\u0435\u0442</label>
+      <div class="row"><input id="response-${item.id}" type="text" name="answer" maxlength="250" required value="${escapeText(saved)}">
+      <button type="submit" class="button primary">\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u043e\u0442\u0432\u0435\u0442</button></div>
+      <output class="feedback" aria-live="polite"></output>
+      <p class="muted">\u0414\u043b\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 \u043a\u043d\u043e\u043f\u043a\u0443 \u00ab\u041e\u0442\u0432\u0435\u0442\u0438\u0442\u044c\u00bb \u0432 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0435 \u0424\u0418\u041f\u0418 \u0438\u043b\u0438 <a class="text-link" href="${fipiQuestion(subject,item.id)}" target="_blank" rel="noopener">\u043e\u0442\u043a\u0440\u043e\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a</a>.</p></form>`;
   return `<article class="task-workspace"><header class="task-head"><div class="task-label">\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${index+1} <small>\u0438\u0437 ${length}</small></div>
     <div class="session-meta"><a class="text-link" href="${fipiQuestion(subject, item.id)}" target="_blank" rel="noopener">\u0424\u0418\u041f\u0418 \u00b7 ${item.id}</a>
     ${coding ? '<button class="button" type="button" data-editor-toggle aria-expanded="false">\u0420\u0435\u0434\u0430\u043a\u0442\u043e\u0440</button>' : ''}
@@ -891,14 +898,29 @@ function bindOfficialQuestion(subject, item, key) {
     bindEditorToggle(workspace.querySelector('[data-editor-toggle]'), editor.closest('.coding-editor'), workspace);
     bindProgramEditor(editor);
   }
-  const draft = workspace.querySelector('.work-editor textarea');
+  const saveDraft = value => {
+    const saved = safeRead(responseDrafts);
+    saved[key] = value;
+    safeSave(responseDrafts, saved);
+  };
+  const short = workspace.querySelector("[data-short-answer]");
+  if (short) {
+    const field = short.elements.namedItem("answer");
+    const status = short.querySelector("output");
+    field.addEventListener("input", () => {
+      saveDraft(field.value);
+      status.textContent = "";
+    });
+    short.addEventListener("submit", event => {
+      event.preventDefault();
+      saveDraft(field.value);
+      status.textContent = "\u041e\u0442\u0432\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.";
+    });
+  }
+  const draft = workspace.querySelector(".work-editor textarea");
   if (draft) {
     watchWordCount(draft);
-    draft.addEventListener('input', () => {
-      const saved = safeRead(responseDrafts);
-      saved[key] = draft.value;
-      safeSave(responseDrafts, saved);
-    });
+    draft.addEventListener("input", () => saveDraft(draft.value));
   }
   const form = workspace.querySelector('[data-samurai-help]');
   if (!form) return;
