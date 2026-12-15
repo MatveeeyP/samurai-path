@@ -84,7 +84,7 @@ body[data-route=home] #view{padding-top:0}.steps{margin:4px 0;grid-template-colu
 .avatar,.sensei-art{aspect-ratio:158/153;background-image:var(--ref1);background-size:972.1518987341772% 669.281045751634%;background-position:95.28301886792453% 25.143513203214695%;background-repeat:no-repeat}
 .practice-art{aspect-ratio:232/424;background-image:var(--ref1);background-size:662.0689655172414% 241.50943396226415%;background-position:40.33742331288344% 12.5%;background-repeat:no-repeat}
 .exam-art{aspect-ratio:193/418;background-image:var(--ref1);background-size:795.8549222797927% 244.97607655502392%;background-position:42.06999255398362% 98.18481848184818%;background-repeat:no-repeat}
-.map-art{aspect-ratio:451/307;background-image:var(--ref1);background-size:340.57649667405764% 333.5504885993485%;background-position:72.62672811059907% 94.83960948396094%;background-repeat:no-repeat}@media(max-width:760px){.hero-artwork{aspect-ratio:341/522;background-image:var(--ref2);background-size:351.61290322580646% 251.34099616858236%;background-position:28.43822843822844% 19.49367088607595%;background-repeat:no-repeat}}</style>
+.map-art{aspect-ratio:451/307;background-image:var(--ref1);background-size:340.57649667405764% 333.5504885993485%;background-position:72.62672811059907% 94.83960948396094%;background-repeat:no-repeat}@media(max-width:760px){.hero-artwork{aspect-ratio:341/522;background-image:var(--ref2);background-size:351.61290322580646% 251.34099616858236%;background-position:28.43822843822844% 19.49367088607595%;background-repeat:no-repeat}}.native-condition{padding:18px 20px;line-height:1.55;overflow-wrap:anywhere;overflow-x:auto;font-size:17px}.native-condition img{max-width:100%;height:auto}.native-condition td,.native-condition th{border:1px solid #ccc;padding:4px 8px}.native-condition table{border-collapse:collapse}.native-condition a{color:#950613;text-decoration:underline}[data-short-answer] [data-correct=true]{color:#12753b}[data-short-answer] [data-correct=false]{color:#a80710}</style>
   
 </head>
 <body>
@@ -146,7 +146,7 @@ function render() {
       break;
     case 'profile': showOfficialProgress(); break;
     case 'map':
-      view.innerHTML = `<h1>\u041a\u0430\u0440\u0442\u0430 \u0441\u0430\u043c\u0443\u0440\u0430\u044f</h1><p class="page-lead">\u0414\u0432\u0435\u043d\u0430\u0434\u0446\u0430\u0442\u044c \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432 \u0443\u0447\u0435\u0431\u043d\u043e\u0433\u043e \u0433\u043e\u0434\u0430.</p><div class="art map-art" role="img" aria-label="Карта из двенадцати островов самурая"></div><div class="map-links"><a class="button primary" href="#profile">Мой прогресс →</a><a class="button" href="#practice">К практике →</a><a class="button" href="#about">О проекте →</a></div><p class="separate"><a class="text-link" href="#profile">\u041f\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441</a></p>`;
+      view.innerHTML = `<h1>\u041a\u0430\u0440\u0442\u0430 \u0441\u0430\u043c\u0443\u0440\u0430\u044f</h1><p class="page-lead">\u0414\u0432\u0435\u043d\u0430\u0434\u0446\u0430\u0442\u044c \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432 \u0443\u0447\u0435\u0431\u043d\u043e\u0433\u043e \u0433\u043e\u0434\u0430.</p><div class="art map-art" role="img" aria-label="\u041a\u0430\u0440\u0442\u0430 \u0438\u0437 \u0434\u0432\u0435\u043d\u0430\u0434\u0446\u0430\u0442\u0438 \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432 \u0441\u0430\u043c\u0443\u0440\u0430\u044f"></div><div class="map-links"><a class="button primary" href="#profile">\u041c\u043e\u0439 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441 \u2192</a><a class="button" href="#practice">\u041a \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0435 \u2192</a><a class="button" href="#about">\u041e \u043f\u0440\u043e\u0435\u043a\u0442\u0435 \u2192</a></div><p class="separate"><a class="text-link" href="#profile">\u041f\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441</a></p>`;
       break;
     case 'assistant': {
       const connected = document.documentElement.hasAttribute('data-samurai-api');
@@ -157,7 +157,7 @@ function render() {
       view.innerHTML = '<h1>\u041e \u043f\u0440\u043e\u0435\u043a\u0442\u0435</h1><section class="panel"><h2>\u041f\u0443\u0442\u044c \u0441\u0430\u043c\u0443\u0440\u0430\u044f</h2><p>\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u043a \u0415\u0413\u042d \u043f\u043e \u043f\u0440\u043e\u0444\u0438\u043b\u044c\u043d\u043e\u0439 \u043c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u043a\u0435, \u0440\u0443\u0441\u0441\u043a\u043e\u043c\u0443 \u044f\u0437\u044b\u043a\u0443 \u0438 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0442\u0438\u043a\u0435. \u0417\u0430\u0434\u0430\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u044e\u0442\u0441\u044f \u0438\u0437 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u0433\u043e \u0431\u0430\u043d\u043a\u0430 \u0424\u0418\u041f\u0418.</p></section><section class="panel"><h2>\u0414\u043e\u043c\u0430\u0448\u043d\u0438\u0435 \u0437\u0430\u0434\u0430\u043d\u0438\u044f</h2><p>\u042d\u043a\u0441\u043f\u0435\u0440\u0442\u043d\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0432 \u0440\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u043a\u0435.</p></section>';
       break;
     default:
-      view.innerHTML = `<section class="hero"><i class="art hero-artwork"></i><div class="hero-copy"><h1>Твой путь<br>к ЕГЭ</h1><p>Решай задания ФИПИ по трём предметам</p></div><div class="hero-actions"><a class="button primary" href="#practice">Начать практику</a><a class="button" href="#assistant"><i class="art avatar"></i>Спроси у Самурая</a></div>${subjectLinks('practice','math')}</section><section class="steps"><a class="step" href="#diagnostic">Пройди диагностику<span>01</span></a><a class="step" href="#practice">Решай задания<span>02</span></a><a class="step" href="#profile">Следи за прогрессом<span>03</span></a></section>`;
+      view.innerHTML = `<section class="hero"><i class="art hero-artwork"></i><div class="hero-copy"><h1>\u0422\u0432\u043e\u0439 \u043f\u0443\u0442\u044c<br>\u043a \u0415\u0413\u042d</h1><p>\u0420\u0435\u0448\u0430\u0439 \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u0424\u0418\u041f\u0418 \u043f\u043e \u0442\u0440\u0451\u043c \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u0430\u043c</p></div><div class="hero-actions"><a class="button primary" href="#practice">\u041d\u0430\u0447\u0430\u0442\u044c \u043f\u0440\u0430\u043a\u0442\u0438\u043a\u0443</a><a class="button" href="#assistant"><i class="art avatar"></i>\u0421\u043f\u0440\u043e\u0441\u0438 \u0443 \u0421\u0430\u043c\u0443\u0440\u0430\u044f</a></div>${subjectLinks('practice','math')}</section><section class="steps"><a class="step" href="#diagnostic">\u041f\u0440\u043e\u0439\u0434\u0438 \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0443<span>01</span></a><a class="step" href="#practice">\u0420\u0435\u0448\u0430\u0439 \u0437\u0430\u0434\u0430\u043d\u0438\u044f<span>02</span></a><a class="step" href="#profile">\u0421\u043b\u0435\u0434\u0438 \u0437\u0430 \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441\u043e\u043c<span>03</span></a></section>`;
  }
 }
 
@@ -344,7 +344,7 @@ let inkResizeObserver;
 
 function conditionDrawing(condition, key) {
   return `<section class="question-card" data-drawing="${key}">
-    <div class="condition-title">Условие</div><div class="ink-toolbar" role="group" aria-label="\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u0432\u0435\u0440\u0445 \u0437\u0430\u0434\u0430\u043d\u0438\u044f">
+    <div class="condition-title">\u0423\u0441\u043b\u043e\u0432\u0438\u0435</div><div class="ink-toolbar" role="group" aria-label="\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u0432\u0435\u0440\u0445 \u0437\u0430\u0434\u0430\u043d\u0438\u044f">
       <button type="button" class="ink-mode" data-ink-pen aria-pressed="false">\u0420\u0438\u0441\u043e\u0432\u0430\u0442\u044c</button>
       <div class="ink-colors" role="group" aria-label="\u0426\u0432\u0435\u0442 \u043f\u0435\u0440\u0430">${inkPalette.map(([color,name],i)=>`<button type="button" class="ink-color" style="--swatch:${color}" data-ink-color="${i}" aria-label="${name}" title="${name}" aria-pressed="${i===0}"></button>`).join('')}</div>
       <button type="button" class="ink-action" data-ink-eraser aria-pressed="false">\u041b\u0430\u0441\u0442\u0438\u043a</button>
@@ -843,18 +843,112 @@ function officialCatalog(subject, option) {
       `<a class="button ${page===i+1?'primary':''}" ${page===i+1?'aria-current="page"':''} aria-label="\u0421\u0442\u0440\u0430\u043d\u0438\u0446\u0430 ${i+1}" href="${base}/${extended?'extended':'all'}-${i+1}">${i+1}</a>`).join('')}</nav>`}`;
 }
 
+const offlineMath = {
+  '40B442': { condition: '\u0414\u0430\u043d\u044b \u0432\u0435\u043a\u0442\u043e\u0440\u044b a = (25; 0) \u0438 b = (1; \u22125). \u041d\u0430\u0439\u0434\u0438\u0442\u0435 \u0434\u043b\u0438\u043d\u0443 \u0432\u0435\u043a\u0442\u043e\u0440\u0430 a \u2212 4b.', answer: 29 },
+  '4CBD4E': { condition: '\u041d\u0430\u0439\u0434\u0438\u0442\u0435 x, \u043f\u0440\u0438 \u043a\u043e\u0442\u043e\u0440\u043e\u043c (1/7)<sup>x + 4</sup> = 49.', answer: -6 },
+  '0A394E': { condition: '\u0412\u044b\u0447\u0438\u0441\u043b\u0438\u0442\u0435 \u0441\u043a\u0430\u043b\u044f\u0440\u043d\u043e\u0435 \u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0434\u0435\u043d\u0438\u0435 a \u00b7 b \u0434\u043b\u044f a = (\u221213; 4) \u0438 b = (\u22126; 1).', answer: 82 },
+};
+const checkedResponses = 'samurai.checkedResponses.v1';
+
+function localQuestion(subject, item) {
+  return subject.key === 'math' ? offlineMath[item.id] : undefined;
+}
+
+function conditionNodes(html, id) {
+  const template = document.createElement('template');
+  template.innerHTML = html.replace(/(<\/?)(?:mml|m):(?=[a-z])/gi, '$1');
+  const source = template.content.querySelector('#q' + id + ' td.cell_0');
+  if (!source) throw new Error('Empty condition');
+  const allowed = new Set(('div p br span b strong em i u s sub sup ol ul li table thead tbody tr th td pre code img a hr math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup mover munder munderover mfenced mtable mtr mtd mspace menclose mpadded mstyle').split(' '));
+  const ignored = new Set(['script','style','iframe','object','embed','input','button','select','textarea','annotation','annotation-xml']);
+  const mathNS = 'http://www.w3.org/1998/Math/MathML';
+  function copy(node, destination, inMath = false) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      destination.append(node.textContent);
+      return;
+    }
+    const tag = node.localName;
+    if (!tag || ignored.has(tag)) return;
+    const math = inMath || tag === 'math';
+    const element = allowed.has(tag)
+      ? (math ? document.createElementNS(mathNS, tag) : document.createElement(tag))
+      : destination;
+    for (const attr of ['colspan','rowspan','alt','display','mathvariant','stretchy','width','height','notation','open','close']) {
+      if (element !== destination && node.hasAttribute(attr)) element.setAttribute(attr, node.getAttribute(attr));
+    }
+    if (tag === 'img' || tag === 'a') {
+      const attr = tag === 'img' ? 'src' : 'href';
+      const original = node.getAttribute(attr) || '';
+      const path = original.match(/^javascript:.*?window\.open\(\s*['"]([^'"]+)/i)?.[1] || original;
+      try {
+        const url = new URL(path, 'https://ege.fipi.ru/bank/questions.php');
+        if (url.origin === 'https://ege.fipi.ru' && /^\/(?:bank\/)?(?:docs|images|img)\//i.test(url.pathname)) {
+          element.setAttribute(attr, url.href);
+          if (tag === 'a') {
+            element.target = '_blank';
+            element.rel = 'noopener noreferrer';
+            if (!node.textContent.trim()) element.textContent = '\u0421\u043a\u0430\u0447\u0430\u0442\u044c \u0444\u0430\u0439\u043b \u0437\u0430\u0434\u0430\u043d\u0438\u044f';
+          }
+        }
+      } catch {
+        // Leave malformed external URLs inactive.
+      }
+    }
+    for (const child of node.childNodes) copy(child, element, math);
+    if (element !== destination) destination.append(element);
+  }
+  const fragment = document.createDocumentFragment();
+  for (const child of source.childNodes) copy(child, fragment);
+  return fragment;
+}
+
+async function loadNativeCondition(container, subject, item) {
+  try {
+    const query = new URLSearchParams({ project: subject.project, id: item.id });
+    const response = await fetch('/api/samurai/task?' + query, { signal: AbortSignal.timeout(16000) });
+    if (!response.ok) throw new Error('Condition unavailable');
+    const { html } = await response.json();
+    container.replaceChildren(conditionNodes(html, item.id));
+    const description = container.closest('.task-left')?.querySelector('[name="description"]');
+    if (description && !description.value) description.value = container.innerText.trim().slice(0, 5000);
+  } catch {
+    container.textContent = '\u0423\u0441\u043b\u043e\u0432\u0438\u0435 \u043f\u043e\u043a\u0430 \u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u043b\u043e\u0441\u044c. \u041e\u0442\u043a\u0440\u043e\u0439 \u0437\u0430\u0434\u0430\u043d\u0438\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0447\u0443\u0442\u044c \u043f\u043e\u0437\u0436\u0435.';
+  }
+}
+
+async function checkNativeAnswer(subject, item, answer) {
+  const local = localQuestion(subject, item);
+  if (local) {
+    const normalized = answer.trim().replace(/^\u2212/, '-').replace(',', '.');
+    return /^[+-]?\d+(?:\.\d+)?$/.test(normalized) && Number(normalized) === local.answer;
+  }
+  if (!document.documentElement.hasAttribute('data-samurai-api')) throw new Error('Preview');
+  const response = await fetch('/api/samurai/check', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ project: subject.project, id: item.id, answer }),
+    signal: AbortSignal.timeout(16000),
+  });
+  if (!response.ok) throw new Error('Check unavailable');
+  const result = await response.json();
+  if (typeof result.correct !== 'boolean') throw new Error('Missing verdict');
+  return result.correct;
+}
+
 function officialQuestion(subject, item, key, index, length) {
   const coding = subject.key === 'informatics';
-  const frame = `<iframe class="official-question${item.extended?' official-long':''}" title="\u0417\u0430\u0434\u0430\u043d\u0438\u0435 \u0424\u0418\u041f\u0418 ${item.id}" src="${fipiQuestion(subject, item.id)}" referrerpolicy="no-referrer"></iframe>`;
+  const local = localQuestion(subject, item);
+  const online = document.documentElement.hasAttribute('data-samurai-api');
+  const condition = local?.condition || (online ? '\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u043c \u0443\u0441\u043b\u043e\u0432\u0438\u0435\u2026' : '\u0414\u043b\u044f \u044d\u0442\u043e\u0433\u043e \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u043d\u0443\u0436\u0435\u043d \u0441\u0435\u0440\u0432\u0435\u0440 \u00ab\u041f\u0443\u0442\u0438 \u0441\u0430\u043c\u0443\u0440\u0430\u044f\u00bb.');
+  const frame = `<div class="native-condition" data-native-condition>${condition}</div>`;
   const editor = coding ? `<div class="coding-editor" hidden>${codeWorkbench('program-'+item.id, key)}</div>` : '';
   const saved = safeRead(responseDrafts)[key] || "";
-  const draft = item.extended && !coding
+  const draft = item.extended
     ? `<section class="answer-card">${extendedEditor("response-"+item.id, subject.key === "russian" ? "essay" : "math", saved)}<p class="muted">\u0427\u0435\u0440\u043d\u043e\u0432\u0438\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0432 \u044d\u0442\u043e\u043c \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.</p></section>`
     : `<form class="answer-card" data-short-answer><label for="response-${item.id}">\u041c\u043e\u0439 \u043e\u0442\u0432\u0435\u0442</label>
       <div class="row"><input id="response-${item.id}" type="text" name="answer" maxlength="250" required value="${escapeText(saved)}">
-      <button type="submit" class="button primary">\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u043e\u0442\u0432\u0435\u0442</button></div>
-      <output class="feedback" aria-live="polite"></output>
-      <p class="muted">\u0414\u043b\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 \u043a\u043d\u043e\u043f\u043a\u0443 \u00ab\u041e\u0442\u0432\u0435\u0442\u0438\u0442\u044c\u00bb \u0432 \u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0435 \u0424\u0418\u041f\u0418 \u0438\u043b\u0438 <a class="text-link" href="${fipiQuestion(subject,item.id)}" target="_blank" rel="noopener">\u043e\u0442\u043a\u0440\u043e\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a</a>.</p></form>`;
+      <button type="submit" class="button primary">\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c</button></div>
+      <output class="feedback" aria-live="polite"></output></form>`;
   return `<article class="task-workspace"><header class="task-head"><div class="task-label">\u0417\u0430\u0434\u0430\u043d\u0438\u0435 ${index+1} <small>\u0438\u0437 ${length}</small></div>
     <div class="session-meta"><a class="text-link" href="${fipiQuestion(subject, item.id)}" target="_blank" rel="noopener">\u0424\u0418\u041f\u0418 \u00b7 ${item.id}</a>
     ${coding ? '<button class="button" type="button" data-editor-toggle aria-expanded="false">\u0420\u0435\u0434\u0430\u043a\u0442\u043e\u0440</button>' : ''}
@@ -863,7 +957,7 @@ function officialQuestion(subject, item, key, index, length) {
 }
 
 function samuraiForm(subject, item) {
-  if (!document.documentElement.hasAttribute('data-samurai-api')) return '<details class="answer-card sensei"><summary>Спроси у Самурая</summary><i class="art sensei-art"></i><p>Подсказки и разбор решений появятся после подключения Самурая.</p></details>';
+  if (!document.documentElement.hasAttribute('data-samurai-api')) return '<details class="answer-card sensei"><summary>\u0421\u043f\u0440\u043e\u0441\u0438 \u0443 \u0421\u0430\u043c\u0443\u0440\u0430\u044f</summary><i class="art sensei-art"></i><p>\u041f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0438 \u0438 \u0440\u0430\u0437\u0431\u043e\u0440 \u0440\u0435\u0448\u0435\u043d\u0438\u0439 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0421\u0430\u043c\u0443\u0440\u0430\u044f.</p></details>';
   const review = item.extended || subject.key === 'informatics';
   return `<details class="answer-card sensei"><summary>\u0421\u043f\u0440\u043e\u0441\u0438 \u0443 \u0421\u0430\u043c\u0443\u0440\u0430\u044f</summary><form data-samurai-help>
     <label>\u0423\u0441\u043b\u043e\u0432\u0438\u0435 \u0438 \u0434\u0430\u043d\u043d\u044b\u0435 \u0437\u0430\u0434\u0430\u0447\u0438<textarea name="description" rows="4" maxlength="5000" required placeholder="\u0421\u043a\u043e\u043f\u0438\u0440\u0443\u0439 \u0443\u0441\u043b\u043e\u0432\u0438\u0435 \u0438\u0437 \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u0424\u0418\u041f\u0418"></textarea></label>
@@ -878,6 +972,9 @@ function bindOfficialQuestion(subject, item, key) {
   mountTaskDrawings();
   mountTaskClock(key);
   const workspace = view.querySelector('.task-workspace');
+  if (!localQuestion(subject, item) && document.documentElement.hasAttribute('data-samurai-api')) {
+    loadNativeCondition(workspace.querySelector('[data-native-condition]'), subject, item);
+  }
   const editor = workspace.querySelector('[data-program-editor]');
   if (editor) {
     bindEditorToggle(workspace.querySelector('[data-editor-toggle]'), editor.closest('.coding-editor'), workspace);
@@ -896,10 +993,32 @@ function bindOfficialQuestion(subject, item, key) {
       saveDraft(field.value);
       status.textContent = "";
     });
-    short.addEventListener("submit", event => {
+    const previous = safeRead(checkedResponses)[key];
+    const check = short.querySelector('button[type="submit"]');
+    const report = correct => {
+      status.dataset.correct = String(correct);
+      status.textContent = correct ? '\u0412\u0435\u0440\u043d\u043e!' : '\u041d\u0435\u0432\u0435\u0440\u043d\u043e. \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u0435\u0449\u0451 \u0440\u0430\u0437.';
+    };
+    if (previous?.answer === field.value) report(previous.correct);
+    short.addEventListener("submit", async event => {
       event.preventDefault();
-      saveDraft(field.value);
-      status.textContent = "\u041e\u0442\u0432\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.";
+      const answer = field.value;
+      if (!answer.trim()) return;
+      saveDraft(answer);
+      check.disabled = true;
+      status.removeAttribute('data-correct');
+      status.textContent = '\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c\u2026';
+      try {
+        const correct = await checkNativeAnswer(subject, item, answer);
+        const checks = safeRead(checkedResponses);
+        checks[key] = { answer, correct };
+        safeSave(checkedResponses, checks);
+        if (field.value === answer) report(correct);
+      } catch {
+        if (field.value === answer) status.textContent = '\u041e\u0442\u0432\u0435\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d. \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0441\u0435\u0439\u0447\u0430\u0441 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430.';
+      } finally {
+        check.disabled = false;
+      }
     });
   }
   const draft = workspace.querySelector(".work-editor textarea");

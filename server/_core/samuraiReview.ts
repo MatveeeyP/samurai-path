@@ -1,4 +1,5 @@
 import express, { type Express } from "express";
+import { registerSamuraiTasks } from "./samuraiTasks";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod/v4";
@@ -19,6 +20,7 @@ const instructions = {
 };
 
 export function registerSamuraiReview(app: Express) {
+  registerSamuraiTasks(app);
   const recentRequests = new Map<string, number[]>();
   let minuteRequests: number[] = [];
   let dailyRequests: number[] = [];
