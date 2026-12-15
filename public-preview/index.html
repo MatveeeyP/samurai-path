@@ -572,7 +572,7 @@ function programWorker() {
       ]);
       const compileErrors = byteWriter('error');
       const compiled = await runClang(
-        ['clang++', '-std=c++17', '-O1', 'main.cc', '-o', 'main.wasm'],
+        ['clang++', '-std=c++17', '-fno-exceptions', '-O1', 'main.cc', '-o', 'main.wasm'],
         { 'main.cc': data.code },
         { decodeASCII: false, stdout: null, stderr: compileErrors },
       );
