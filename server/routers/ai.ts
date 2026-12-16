@@ -1,9 +1,50 @@
+import { TRPCError } from "@trpc/server";
 import { z } from "zod/v4";
 import { protectedProcedure, router } from "../_core/trpc";
 import { invokeLLM } from "../_core/llm";
 import { saveAttempt, getTaskById } from "../db";
 
 export const aiRouter = router({
+  askSamurai: protectedProcedure
+    .input(z.object({
+      question: z.string().trim().min(1).max(4000),
+      mode: z.enum(["hint", "solution"]),
+      taskId: z.number().int().positive().optional(),
+    }))
+    .mutation(async ({ input }) => {
+      const key = process.env.GROQ_API_KEY;
+      if (!key) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Самурай пока недоступен." });
+
+      const task = input.taskId ? await getTaskById(input.taskId) : undefined;
+      if (input.taskId && !task) throw new TRPCError({ code: "NOT_FOUND", message: "Задание не найдено." });
+
+      const instructions = input.mode === "hint"
+        ? "Дай одну краткую подсказку к следующему шагу без конечного ответа."
+        : "Разбери решение по шагам и поясни ключевое правило.";
+      try {
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            model: "qwen/qwen3.8-27b",
+            messages: [
+              { role: "system", content: `Ты Самурай — наставник по ЕГЭ. Помогай по профильной математике, русскому языку и информатике. Отвечай по-русски. ${instructions} Отмечай, если для решения не хватает информации.` },
+              { role: "user", content: task ? `Условие задания: ${task.text}\nВопрос: ${input.question}` : input.question },
+            ],
+            max_completion_tokens: 1200,
+          }),
+          signal: AbortSignal.timeout(25000),
+        });
+        if (!response.ok) throw new Error("Provider request failed");
+        const data = await response.json() as { choices?: { message?: { content?: string } }[] };
+        const reply = data.choices?.[0]?.message?.content?.trim();
+        if (!reply) throw new Error("Provider returned an empty answer");
+        return { reply };
+      } catch {
+        throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Самурай сейчас недоступен. Попробуй чуть позже." });
+      }
+    }),
+
   analyzeError: protectedProcedure
     .input(
       z.object({
